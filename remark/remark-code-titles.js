@@ -6,7 +6,7 @@ const hexdig = `[0-9a-fA-F]`;
 const char = `(?:\\\\["\\/\\\\brfnt]|\\\\u${hexdig}{4}|[^"\\\\])`;
 const jsonStringPattern = new RegExp(`^"${char}*"`);
 
-const remarkNumberHeadings = () => (tree) => {
+const remarkCodeTitles = () => (tree) => {
   visit(tree, "code", (codeNode, index, parent) => {
     // Support title without a language
     if (codeNode.lang && codeNode.lang[0] === "\"") {
@@ -76,4 +76,4 @@ const figcaption = (children, properties) => {
   };
 };
 
-export default remarkNumberHeadings;
+export default remarkCodeTitles;

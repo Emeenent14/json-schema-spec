@@ -11,6 +11,7 @@ const defaultOptions = {
 
 const remarkTableOfContents = (options) => (tree, file) => {
   options = { ...defaultOptions, ...options };
+  options.skip = [...options.skip];
   options.skip.push(options.heading);
   options.skip = new RegExp(`^(${options.skip.join("|")})$`, "u");
 
